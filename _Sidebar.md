@@ -1,5 +1,6 @@
 1. [Introduction](https://github.com/Aybert59/ardpilot/wiki/Home)
    - [Capabilities](https://github.com/Aybert59/ardpilot/wiki/Capabilities)
    - [Bill of materials](https://github.com/Aybert59/ardpilot/wiki/Bill-of-materials)
+   - [Architecture Overview](https://github.com/Aybert59/ardpilot/wiki/Architecture-overview)
 
 
