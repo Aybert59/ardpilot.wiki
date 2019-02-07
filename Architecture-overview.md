@@ -1,0 +1,1 @@
+This picture gives a first understanding of the whole system : 
