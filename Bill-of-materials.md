@@ -8,6 +8,7 @@ The whole system works with the following components :
 |Aditional breadboard | HW | 1 | 🆒  Optional| The one that comes with the above kit is sufficient, but planning for an additional one straight from the beginning will bring comfort | [available from anywhere](https://www.amazon.com/s/?ie=UTF8&keywords=breadboard) |
 | Pan/tilt bracket | HW | 1 | ✅ Mandatory | many models are available on the market | [Example @Sparkfun](https://www.sparkfun.com/products/10335) |
 | Servos for pan/tilt turret | HW | 2 | ✅ Mandatory | many models are available on the market | [Example @Sparkfun](https://www.sparkfun.com/products/9065) |
+| WIFI Shield | HW | 1 | ✅ Mandatory | You can now find cheaper WIFI to serial devices such as ESP8266. Code adaptation should be light | [Example @SeedStudio](http://wiki.seeedstudio.com/Wifi_Shield_V2.0/) |
 | | | | | | |
 | **The server**| | | | | |
 | Raspberry Pi model B | HW | 1 | ✅ Mandatory | Any low cost linux server fits | [Rapsberry Pi official site](https://www.raspberrypi.org/) |
