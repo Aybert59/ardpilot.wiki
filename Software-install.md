@@ -1,1 +1,1 @@
-< explain where to install what. Highlight necessary changes such as wifi APs. The plan. The wifi matrices >
+< explain where to install what. Highlight necessary changes such as wifi APs. The plan. The wifi matrices. The js widget libraries, the arduino libraries >
