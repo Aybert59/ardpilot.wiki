@@ -19,5 +19,5 @@ The whole system works with the following components :
 | | | | | | |
 | **Development tools**| | | | | |
 | XCode | SW | 1 | ✅ Mandatory | Any user friendly editor works, the code is so simple | |
-| Arduino IDE | SW | 1 | ✅ Mandatory | It come with the Arduino | [Aduino official site](https://www.arduino.cc) |
+| Arduino IDE | SW | 1 | ✅ Mandatory | It comes with the Arduino | [Aduino official site](https://www.arduino.cc) |
 | gcc | SW | 1 | ✅ Mandatory | on the linux server |  |
