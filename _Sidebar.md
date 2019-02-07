@@ -1,4 +1,4 @@
-1. [Home](https://github.com/Aybert59/ardpilot/wiki/Home)
+1. [Introduction](https://github.com/Aybert59/ardpilot/wiki/Home)
    - [Capabilities](https://github.com/Aybert59/ardpilot/wiki/Capabilities)
    - [Bill of materials](https://github.com/Aybert59/ardpilot/wiki/Bill-of-materials)
 
