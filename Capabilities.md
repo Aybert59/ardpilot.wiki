@@ -1,4 +1,3 @@
-## Capabilities
 Currently, the following capabilities are in scope : 
 
 | Moves| Details | Status |
