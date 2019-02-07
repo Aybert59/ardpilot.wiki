@@ -15,7 +15,7 @@ The whole system works with the following components :
 | | | | | | |
 | **The client interface**| | | | | |
 | Web browser | SW | 1 | ✅ Mandatory | Although developed with Chrome on MacOS, any browser should fit | |
-| Highcharts | SW | 1 | ✅ Mandatory | Although developed with Chrome on MacOS, any browser should fit | [Highcharts official site](https://www.highcharts.com/) |
+| Highcharts | SW | 1 | ✅ Mandatory | Amazing toolkit for data visualization - so powerful and easy to use | [Highcharts official site](https://www.highcharts.com/) |
 | | | | | | |
 | **Development tools**| | | | | |
 | XCode | SW | 1 | ✅ Mandatory | Any user friendly editor works, the code is so simple | |
