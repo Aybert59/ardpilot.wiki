@@ -1,1 +1,1 @@
-blah
+< explain the basics : the robot, the shield, the turret, where to plug each engine. then details in a page per function >
