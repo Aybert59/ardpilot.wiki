@@ -14,7 +14,7 @@ The whole system works with the following components :
 | Node.js | SW | 1 | ✅ Mandatory | Other application servers may work, if you are ready for some rewrite | [Node.js official site](https://nodejs.org/en/) |
 | | | | | | |
 | **The client interface**| | | | | |
-| Web browser | SW | 1 | ✅ Mandatory | Although developed with Chrome on MacOS, any browser should fit | |
+| Web browser | SW | 1 | ✅ Mandatory | Although developed with Chrome on MacOS, any desktop browser should fit | |
 | Highcharts | SW | 1 | ✅ Mandatory | Amazing toolkit for data visualization - so powerful and easy to use | [Highcharts official site](https://www.highcharts.com/) |
 | | | | | | |
 | **Development tools**| | | | | |
