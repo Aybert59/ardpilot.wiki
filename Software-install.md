@@ -9,6 +9,10 @@ The whole software is logically split in 4 groups :
    - line 106 to 107 : the list of your Wifi access points and their passwords (yes the robot is able to roam between multiple APs, should you use it within a large playground)
    - lines 221 to 228 : le pin numbers for the servos control. Yes I could have made it cleaner... Anyway it is the default pins proposed by the robot shield.
 3. That's it, you can now compile and upload the Arduino.
+### Server software
+### Node.js config
+### Browser client page
+### Calibration and parameter files
 
 
 
