@@ -1,4 +1,4 @@
-The whole software is logically split in 4 groups : 
+The whole software is logically split in 4 groups, as described below. Downloading all the code to a single directory on a NAS makes it simple to use, when shared between the RaspberryPi (where you compile and run the server software, and node.js) and your favorite desktop (where you use the Arduino IDE, and the client browser). 
 ### Arduino software
 1. You first need to download and install the Wifi library related to the Wifi device you use (here the Wifly library from Seed Studio)
 2. Open all the .ino files, found under the `z_arpilot` directory, into your Arduino IDE. Normally you just have the following bunch of lines to adapt, depending on your particular configuration : 
