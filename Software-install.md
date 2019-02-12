@@ -20,7 +20,7 @@ The whole software is logically split in 4 groups, as described below. Downloadi
 5. Edit the `read_config.c` file and update the following : 
    - line 14 and below : the path and names of the config files (the ones mentioned at step 1 above)
    - line 51 : the Appartement table represents your playground, divided in squares of 10*10 cm. So once you have described it in the `plan.csv`, update here its dimensions so that the data fits in.
-6. Create the `obj` and `bin` directories at the same level than `src` (otherwise adapt the Makefile) ; update the project root directory in the Makefile, and make... This takes less than 1 mn on a Raspberry Pi model B+.
+6. Create the `obj` and `bin` directories at the same level than `src` (otherwise adapt the Makefile); update the project root directory in the Makefile, and make... This takes less than 1 mn on a Raspberry Pi model B+.
 ### Node.js config
 ### Browser client page
 ### Calibration and parameter files
