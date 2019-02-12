@@ -22,11 +22,28 @@ The whole software is logically split in 4 groups, as described below. Downloadi
    - line 51 : the Appartement table represents your playground, divided in squares of 10*10 cm. So once you have described it in the `plan.csv`, update here its dimensions so that the data fits in.
 6. Create the `obj` and `bin` directories at the same level than `src` (otherwise adapt the Makefile); update the project root directory in the Makefile, and make... This takes less than 1 mn on a Raspberry Pi model B+.
 ### Node.js config
+There is nothing to do apart providing an `index.js` file. I picked up a minimal skeleton from the Web (thank you Alexandre) and inserted the necessary code. I would not explain in detail how it works, as mentioned earlier I did not spent time on this part of the code, which I do not master. There is enough literature all around, should you need more info. Some particular facts to keep in mind : 
+1. The server is forked and killed by Ardpilot, it is not designed to stay permanent
+2. It uses socket.io (which you have to install first, if I remember well)
+3. Its main purpose is to interface the front end (a web page) with the application server. It just passes the information back and forth, translating an http protocol to a regular socket. There is currently no intelligence here. (thus you understand it should be easy to port to any other technology).
+4. The whole stuff works only in connected mode, I mean the node server connected to the application server, and the browser connected to the node server. Any disconnection leads to instability and failure (don't even refresh the client web page...). And of course it supports only one client at a time (do we need more ?)
+5. I'd love to implement multi client and RESTfull APIs. One day maybe...
 ### Browser client page
+Everything is of course within the `index.html` file, heavily using javascript widgets. Again this is not the stuff i'm best at, probably the whole structure can be cleaned up and optimized. 
+I use the following libraries
+1. [Highcharts](https://www.highcharts.com/) I tested many graphic rendering widgets, it's actually the coolest (and easiest to use) library I found. Not only their widgets are pretty, they are also very rich in functionalities, making them really adapted to experimentation
+2. [Socket.io](https://socket.io/) Simple and easy to use sockets for a web page interacting with a server
+3. [NoUiSlider](https://refreshless.com/nouislider/) Simple yet pretty sliders
+4. [wNumb](https://refreshless.com/wnumb/) Dependency of "clear-default-text"
+5. [util-functions and clear-default-text](https://www.yourhtmlsource.com/forms/clearingdefaulttext.html#thejavascript) Very useful functions for managing pretty text input
+A bunch of `css` files come along, which I let you change upon your own taste.
+
+The design of the page is more or less responsive, and should work in many browsers. I can testify it works in Chrome for MacOS. I made it work as an app for iPad, long time ago - but did not test recently. I would not bet on it today.
 ### Calibration and parameter files
+A few parameter files are completing the software distribution, that you'll need to adapt for the robot to work in your environment : 
+1. `ardpilot.conf` : 
+2. `compas2.csv` : 
+3. `etalonLidar.xlsx` : (not implemented yet)
+4. `matrices_wifi.txt` : 
+5. `plan.csv` : 
 
-
-
-
-
-< explain where to install what. Highlight necessary changes such as wifi APs. The plan. The wifi matrices. The js widget libraries, the arduino libraries >
