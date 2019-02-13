@@ -5,7 +5,8 @@ The whole system works with the following components :
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | Arduino Uno R3 | HW | 1 | ✅ Mandatory | may be replaced with equivalent that fits with a robotic shield | [Aduino official site](https://www.arduino.cc) |
 | Parallax Robotics shield kit | HW | 1 | ✅ Mandatory | may be replaced with equivalent that fits with the arduino model | [Parallax official site](https://www.parallax.com/product/130-35000) |
-|Aditional breadboard | HW | 1 | 🆒  Optional| The one that comes with the above kit is sufficient, but planning for an additional one straight from the beginning will bring comfort | [available from anywhere](https://www.amazon.com/s/?ie=UTF8&keywords=breadboard) |
+| Li-ion battery pack charger | HW | 1 | 🆒  Optional| The above robot kit comes with a simple AA cells holder. This Rechargeable battery charger/holder is really convenient | [Parallax official site](https://www.parallax.com/product/28988) |
+| Aditional breadboard | HW | 1 | 🆒  Optional| The one that comes with the above kit is sufficient, but planning for an additional one straight from the beginning will bring comfort | [available from anywhere](https://www.amazon.com/s/?ie=UTF8&keywords=breadboard) |
 | Pan/tilt bracket | HW | 1 | ✅ Mandatory | many models are available on the market | [Example @Sparkfun](https://www.sparkfun.com/products/10335) |
 | Servos for pan/tilt turret | HW | 2 | ✅ Mandatory | many models are available on the market | [Example @Sparkfun](https://www.sparkfun.com/products/9065) |
 | WIFI Shield | HW | 1 | ✅ Mandatory | You can now find cheaper WIFI to serial devices such as ESP8266. Code adaptation should be light | [Example @SeedStudio](http://wiki.seeedstudio.com/Wifi_Shield_V2.0/) |
