@@ -29,21 +29,22 @@ There is nothing to do apart providing an `index.js` file. I picked up a minimal
 4. The whole stuff works only in connected mode, I mean the node server connected to the application server, and the browser connected to the node server. Any disconnection leads to instability and failure (don't even refresh the client web page...). And of course it supports only one client at a time (do we need more ?)
 5. I'd love to implement multi client and RESTfull APIs. One day maybe...
 ### Browser client page
-Everything is of course within the `index.html` file, heavily using javascript widgets. Again this is not the stuff i'm best at, probably the whole structure can be cleaned up and optimized. 
+Everything is of course within the `index.html` file, heavily using javascript widgets. Again this is not the stuff I'm best at, probably the whole structure can be cleaned up and optimized. 
 I use the following libraries
 1. [Highcharts](https://www.highcharts.com/) I tested many graphic rendering widgets, it's actually the coolest (and easiest to use) library I found. Not only their widgets are pretty, they are also very rich in functionalities, making them really adapted to experimentation
 2. [Socket.io](https://socket.io/) Simple and easy to use sockets for a web page interacting with a server
 3. [NoUiSlider](https://refreshless.com/nouislider/) Simple yet pretty sliders
 4. [wNumb](https://refreshless.com/wnumb/) Dependency of "clear-default-text"
 5. [util-functions and clear-default-text](https://www.yourhtmlsource.com/forms/clearingdefaulttext.html#thejavascript) Very useful functions for managing pretty text input
+
 A bunch of `css` files come along, which I let you change upon your own taste.
 
 The design of the page is more or less responsive, and should work in many browsers. I can testify it works in Chrome for MacOS. I made it work as an app for iPad, long time ago - but did not test recently. I would not bet on it today.
 ### Calibration and parameter files
 A few parameter files are completing the software distribution, that you'll need to adapt for the robot to work in your environment : 
-1. `ardpilot.conf` : 
-2. `compas2.csv` : 
-3. `etalonLidar.xlsx` : (not implemented yet)
-4. `matrices_wifi.txt` : 
-5. `plan.csv` : 
+1. `ardpilot.conf` : some configuration parameters, that can be updated and sent over the air to the robot, which will take them into consideration without rebooting. Very useful for tuning sessions.
+2. `compas2.csv` : the compas calibration file. You will quickly discover that an electronic compas does not indicates the heading in a linear manner. A calibration is useful, and for convenience you can also fix the virtual north towards the top of your map. Just perform 8 measurements at 0, 45, 90... 135° and interpolate. Take care to perform this measurement far away from your home electrical appliances, as they heavily disturb the magnetic field. Ideally we should have a calibration file per room, at least...
+3. `etalonLidar.xlsx` : (not implemented yet) a calibration file to translate the measured distance from the sensor into real distances
+4. `matrices_wifi.txt` : see details in the robot location pages (to come). each entry represents a measurement of the Wifi environment, showing the top ten access points in each 4 cardinal direction.
+5. `plan.csv` : I use excel for the ease of use. Each cell represents a 10\*10cm square of my appartment (the robot playground). A '\*' represents a wall and will be drawn as such in the web interface. See the detail page (to come) for detailed description.
 
