@@ -9,6 +9,8 @@ The whole software is logically split in 4 groups, as described below. Downloadi
    - line 106 to 107 : the list of your Wifi access points and their passwords (yes the robot is able to roam between multiple APs, should you use it within a large playground)
    - lines 221 to 228 : le pin numbers for the servos control. Yes I could have made it cleaner... Anyway it is the default pins proposed by the robot shield.
 3. That's it, you can now compile and upload the Arduino.
+
+❗️ Take care to disconnect the Wifi, which is normally connected to the serial interface, while uploading the image - otherwise the image just won't load due to access conflict. On the wifi shield used here, simply press and hold the 'reset' button while the upload is in progress.
 ### Server software
 1. Download the `ardpilot` and the `node` directory onto your linux server. You'll notice that the ardpilot server forks the node.js server upon startup, and kills it when stopping. It's convenient for debugging, maybe not on a stable system, where an external node.js server can fit better. Up to you to adapt 😉 
 2. Be sure you keep the 5 configuration files at the "ardpilot" directory level. Of course you'll have to update them for your particular need, we'll see that later. I provided samples here so that you can try and test the system straight away.
