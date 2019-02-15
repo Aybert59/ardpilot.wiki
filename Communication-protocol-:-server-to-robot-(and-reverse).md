@@ -73,10 +73,30 @@ This function is quite simple, calling the appropriate handler upon the first by
   ...
   }
 ```
-Adding a new topic is quite simple on the robot side : just declare this topic in `grammar.h`, and add a case in the `manage_command`function.
+Adding a new topic is quite simple on the robot side : just declare this topic in `grammar.h`, and add a case in the `manage_command` function.
 
 ### Server code
-### Interface
+
+A Unix socket is opened at the beginning of the program, through the `open_ard_socket` function. Its file descriptor is stored in a global variable `ardfd`. The program will hold and wait for the robot to connect to it, before starting operations.
+
+Initially the socket is put in asynchronous mode, any data incoming will trigger the `read_handler` function. For convenience it is possible to switch it to blocking mode by calling `ard_block_mode`, and back to non blocking with `ard_async_mode`.
+
+**1. Sending a message to the robot :** 
+
+Sending a message is quite simple and can be done from anywhere in the code, as we can see in the below example. Keep in mind there is no guarantee for delivery...
+```
+void check_free_mem (unsigned char sequence)
+{
+    char message[4];
+    extern int ardfd;
+    
+    message[0] = C_MEM;
+    message[1] = sequence;
+    message[2] = '\0';
+    write_ard (ardfd, message);
+}
+```
+
 ## Usage
 ## Bugs and points of attention
 ## Backlog
