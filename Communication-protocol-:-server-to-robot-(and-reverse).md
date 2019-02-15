@@ -83,19 +83,24 @@ Initially the socket is put in asynchronous mode, any data incoming will trigger
 
 **1. Sending a message to the robot :** 
 
-Sending a message is quite simple and can be done from anywhere in the code, as we can see in the below example. Keep in mind there is no guarantee for delivery...
+Sending a message is quite simple and can be done from anywhere in the code, by calling `write_ard`, as we can see in the below simple example. Keep in mind there is no guarantee for delivery...
 ```
 void check_free_mem (unsigned char sequence)
 {
     char message[4];
     extern int ardfd;
     
-    message[0] = C_MEM;
+    message[0] = C_MEM;          // this topic requests the robot to send its available memory - for sanity check
     message[1] = sequence;
     message[2] = '\0';
     write_ard (ardfd, message);
 }
 ```
+**2. Receiving a message from the server (asynchronous - the default) :** 
+
+**3. Receiving a message from the server (blocking mode) :** 
+
+It can sometimes be convenient to place a blocking read, when we are running a sequence of uninterruptible operations. This usage should be limited however, as the whole system gets blocked waiting for that.
 
 ## Usage
 ## Bugs and points of attention
