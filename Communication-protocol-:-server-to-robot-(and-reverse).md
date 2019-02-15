@@ -22,8 +22,59 @@ Two versions of the protocol are in use, depending on the subject topic :
 
 ## Implementation
 ### hardware setup
-expliquer shield, cablage natif. si esp8266 par exemple cabler sur ports série. Attention donc quand upload image. 
+If you use a shield like mine you don't really have to bother, of course. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations : 
+
+expliquer shield, cablage natif. si esp8266 par exemple cabler sur ports série. Attention donc quand upload image. Attention aussi au besoin de puissance, prévoir un régulateur cf pollulu
 ### Arduino code
+For the sake of simplicity, two buffers are allocated globally and permanently in the Arduino sketch ; one contains the input (messages received from the server), the other contains the output (what you send from the robot to the server)
+```
+char ibuffer[64];
+char obuffer[64];
+```
+
+**1. Sending a message to the server :** 
+
+Sending a message can be done anywhere in the code, by preparing `obuffer` and calling `wifi_write` to flush it over the air. Here is an example where the robot informs the server of the position of the base servo in the turret (in order to update the widget in the display interface) : 
+
+```
+obuffer[0] = C_SR1;                 // C_SR1 is the topic code for this servo`
+obuffer[1] = sequence;              // send back to the server the sequence number received previously, for it to match the answer with the order it sent
+itoa (position, &(obuffer[2]), 10); // 'position' being the current angle we just moved the servo to
+wifi_write();
+```
+You notice here that we could shorten the message by using binary data instead of text... but it saves only two bytes at maximum, is it worth ?
+
+**2. Receiving a message from the server :** 
+
+In the `loop` function, the wifi input is polled at each iteration. Should a new message be present, it is stored in `ibuffer` in order to be decrypted by a function present in `d_ardpilot_commandes.ino`.
+```
+len = wifi_read ();          // this function places any input in ibuffer
+if (len > 0) {    
+      manage_command (len);
+}
+```
+This function is quite simple, calling the appropriate handler upon the first byte of the input buffer (the topic) : 
+```
+  cmd = ibuffer[0];
+  sequence = ibuffer[1];
+  
+  switch (cmd) {                       // could be more efficient to use a table of functions ?  
+  
+  ...
+    
+  case C_SR1:
+  case C_SR2:                          // if the topic is the turret servos
+  
+    cap = atoi (&(ibuffer[1]));        // read the parameter (the angle to set it to)
+    set_servo (cmd, sequence, cap);    // call the handler
+     
+    break;
+
+  ...
+  }
+```
+Adding a new topic is quite simple on the robot side : just declare this topic in `grammar.h`, and add a case in the `manage_command`function.
+
 ### Server code
 ### Interface
 ## Usage
