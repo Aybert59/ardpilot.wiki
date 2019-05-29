@@ -1,5 +1,3 @@
-< work in progress >
-
 ## Challenge
 As many information will go back and forth between the robot and the server, as well between the server and the display interface, a comprehensive communication protocol has to be designed.
 
@@ -102,11 +100,25 @@ void check_free_mem (unsigned char sequence)
 ```
 **2. Receiving a message from the robot (asynchronous - the default) :** 
 
+The socket to the robot is open in asynchronous mode, within the `open_ard_socket` function. Then, in the `main` function, an i/o handler `read_handler` is activated through the following :
+```
+io_action.sa_handler = (__sighandler_t)read_handler;
+sigemptyset (&io_action.sa_mask);
+io_action.sa_flags = SA_SIGINFO|SA_NODEFER;
+sigaction (SIGIO, &io_action, NULL);
+```
+This handler just sorts out which file descriptor has generated the i/o signal, and then calls the proper i/o manager. For data coming from the robot, `read_ard` is called, which in turn calls `interpret_ard` to interpret the message topic and action the proper activity.
+
 **3. Receiving a message from the robot (blocking mode) :** 
 
-It can sometimes be convenient to place a blocking read, when we are running a sequence of uninterruptible operations. This usage should be limited however, as the whole system gets blocked waiting for that.
+It can sometimes be convenient to place a blocking read, when we are running a sequence of uninterruptible operations. This usage should be limited however, as the whole system gets frozen waiting for that.
+After calling `ard_block_mode ()`, a traditional `read()` allows to wait for data, and fetch them. Don't forget to call `ard_async_mode ()` to get back to asynchronous, for smoother operations.
 
 ## Usage
+
+This communication protocol is fundamental to proper operations. Any change should be tested carefully, in order to avoid any misbehavior (most frequently : loss of message).
+As, anyway, messages can be lost - and are lost sometimes - all commands should be stateless, as far as possible.
+
 ## Bugs and points of attention
 
 - There is no flow control. Thus messages from and to the robot can collide.
