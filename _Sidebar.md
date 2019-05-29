@@ -9,5 +9,5 @@
    - [Start system](https://github.com/Aybert59/ardpilot/wiki/Start-system)
    - [Play](https://github.com/Aybert59/ardpilot/wiki/Play)
 2. [Insights](https://github.com/Aybert59/ardpilot/wiki/Insights)
-   - [Assembly instructions](https://github.com/Aybert59/ardpilot/wiki/Assembly-instructions)
+   - [Communication between Server and Robot](https://github.com/Aybert59/ardpilot/wiki/Communication-protocol-:-server-to-robot-(and-reverse))
 
