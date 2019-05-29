@@ -8,5 +8,6 @@
    - [Software install](https://github.com/Aybert59/ardpilot/wiki/Software-install)
    - [Start system](https://github.com/Aybert59/ardpilot/wiki/Start-system)
    - [Play](https://github.com/Aybert59/ardpilot/wiki/Play)
-
+2. [Insights](https://github.com/Aybert59/ardpilot/wiki/Insights)
+   - [Assembly instructions](https://github.com/Aybert59/ardpilot/wiki/Assembly-instructions)
 
