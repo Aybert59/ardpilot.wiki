@@ -22,9 +22,12 @@ Two versions of the protocol are in use, depending on the subject topic :
 
 ## Implementation
 ### hardware setup
-If you use a standard Arduino shield like mine you don't really have to bother, of course. But it's expensive. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations : 
+If you use a standard Arduino shield like mine you don't really have to bother, of course. But it's expensive. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations (thank you Harsh Mangukiya - interesting details [here](https://create.arduino.cc/projecthub/harshmangukiya/how-to-program-esp8266-with-arduino-uno-efb05f) ) : 
 
-expliquer shield, cablage natif. si esp8266 par exemple cabler sur ports série. Attention donc quand upload image. Attention aussi au besoin de puissance, prévoir un régulateur cf pollulu
+![](https://hackster.imgix.net/uploads/attachments/351010/programing_esp8266_with_arduino_p2aPOpUDTC.png?auto=compress%2Cformat&w=680&h=510&fit=max)
+
+- the ESP8266 really needs its own voltage regulator. Reading the notice we discover that during some operations, it can pull up to 200 mA from the power source. This level can really pump up all that is needed for the arduino ... and make it reboot unexpectedly, if you plug it directly to the 3.3V pin from the arduino
+- you'll have to add a button to power the ESP8266 down - or just disconnect it from the serial interface - whenever you want to flash your code to the arduino
 
 ### Arduino code
 For the sake of simplicity, two buffers are allocated globally and permanently in the Arduino sketch ; one contains the input (messages received from the server), the other contains the output (what you send from the robot to the server)
@@ -97,13 +100,18 @@ void check_free_mem (unsigned char sequence)
     write_ard (ardfd, message);
 }
 ```
-**2. Receiving a message from the server (asynchronous - the default) :** 
+**2. Receiving a message from the robot (asynchronous - the default) :** 
 
-**3. Receiving a message from the server (blocking mode) :** 
+**3. Receiving a message from the robot (blocking mode) :** 
 
 It can sometimes be convenient to place a blocking read, when we are running a sequence of uninterruptible operations. This usage should be limited however, as the whole system gets blocked waiting for that.
 
 ## Usage
 ## Bugs and points of attention
+
+- There is no flow control. Thus messages from and to the robot can collide.
+- once a message has been sent from one side to the other, it takes some time to manage it. Sending a second massage just after is often ignored
+- delay and sleep are your friends while debugging communication
+
 ## Backlog
 - implement message acknowledgement and retry protocol.
