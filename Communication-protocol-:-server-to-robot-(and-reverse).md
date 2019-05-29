@@ -9,22 +9,23 @@ As many information will go back and forth between the robot and the server, as 
 ## Choice
 The main characteristics of the protocol are : 
 - compact : for the sake of reactivity, messages are kept as short as possible (binary data will be preferred to text)
-- no acknowledgement : to keep everything simple, I did not implement message acknowledgement protocol, nor send/retries mechanism. I miss it sometimes. We sometimes find delays in the code, in order to prevent collisions.
+- no acknowledgement : to keep everything simple, I did not implement message acknowledgement protocol, nor send/retries mechanism. I miss it sometimes. As a workaround we sometimes find delays in the code, in order to prevent collisions.
 - One topic per message : each message manages only one topic. It can be a command order from the server to the robot, with its arguments, or an information from the robot to the server, again with its arguments.
 - Message format : 
 Two versions of the protocol are in use, depending on the subject topic : 
 ![protocol description](https://github.com/Aybert59/ardpilot/blob/master/ardpilot/images/Protocole.PNG)
 1. The first byte of the message represents the topic. All the topics are listed in the `z_ardpilot/grammar.h` under the "controls" section. By convention "Oxff" represents the "NULL" command. "0x00" cannot be used (see below) and "0x0d" (\\n) generates a bug in the communication interface, so shouldn't be used either.
-2. The last byte of the message is '\0'. It eases message and parameters management, but makes it impossible to use '0' as a value in a parameter of the message. Take care to manage that when parameters are binary values.
-3. In the V1 protocol, the second byte is sequence order counter. It helps managing messages in asynchronous mode. However due to the complexity of this I feel I'll abandon this feature.
-4. all the other bytes express the parameters, in a format depending on the topic. For some topics needing high density I use binary data, for some other I use text.
+2. The last byte of the message is '\0'. It eases message and parameters management, but makes it impossible to use '0' as a value in a parameter of the message. A "write binary" function has been introduced recently in order to handle zeros.
+3. In the V1 protocol, the second byte is sequence order counter. It helps managing messages in asynchronous mode. However due to the complexity of this this feature is being abandonned.
+4. all the other bytes express the parameters, in a format depending on the topic. For some topics needing high density binary data is used, for some other it's just text.
 
 
 ## Implementation
 ### hardware setup
-If you use a shield like mine you don't really have to bother, of course. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations : 
+If you use a standard Arduino shield like mine you don't really have to bother, of course. But it's expensive. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations : 
 
 expliquer shield, cablage natif. si esp8266 par exemple cabler sur ports série. Attention donc quand upload image. Attention aussi au besoin de puissance, prévoir un régulateur cf pollulu
+
 ### Arduino code
 For the sake of simplicity, two buffers are allocated globally and permanently in the Arduino sketch ; one contains the input (messages received from the server), the other contains the output (what you send from the robot to the server)
 ```
@@ -92,7 +93,7 @@ void check_free_mem (unsigned char sequence)
     
     message[0] = C_MEM;          // this topic requests the robot to send its available memory - for sanity check
     message[1] = sequence;
-    message[2] = '\0';
+    message[2] = '\0';           // V0 protocol - will be deprecated
     write_ard (ardfd, message);
 }
 ```
