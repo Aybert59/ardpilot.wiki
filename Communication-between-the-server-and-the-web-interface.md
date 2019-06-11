@@ -1,14 +1,28 @@
 ## Challenge
-As many information will go back and forth between the robot and the server, as well between the server and the display interface, a comprehensive communication protocol has to be designed.
+There is a need to display some information from the robot, and to send it orders. Various data formats have to be displayed such as logs, orientation, distance measures... 
 
 ## Elements of consideration
-- The Wifi chip is capable of half-duplex only. So you cannot receive a message on the Arduino while it is transmitting. Keeping the messages as short as possible will limit risks of collisions. 
-- The Wifi chip and the Arduino serial interface have a 64 bytes buffer size. This is the limit for our messages, larger information will have to be managed in chunks.
+- the display interface should be portable and run on various devices. I would not have to port it, should I change my home computer... 
+- the purpose of this project is not to develop interfaces, but to actually work on the robot and its physics, as well as its relationship with its environment. So I will reuse available libraries as much as I can.
+
 ## Choice
-The main characteristics of the protocol are : 
-- compact : for the sake of reactivity, messages are kept as short as possible (binary data will be preferred to text)
-- no acknowledgement : to keep everything simple, I did not implement message acknowledgement protocol, nor send/retries mechanism. I miss it sometimes. As a workaround we sometimes find delays in the code, in order to prevent collisions.
-- One topic per message : each message manages only one topic. It can be a command order from the server to the robot, with its arguments, or an information from the robot to the server, again with its arguments.
+I found that using JavaScript, and a very powerful tool named HighCharts, did really simplify my life. This product is very well designed for scientific data display and manipulation, with very rich widgets allowing high interactivity. It really helps in not only showing pretty drawings, but also in understanding your data. It can be found [here](https://www.highcharts.com/).
+
+In order to communicate between the server software and the web page, I use a minimal [node.js](https://nodejs.org/en/) server, along with [socket.io](https://socket.io/)
+The node.js server does nothing else than serving the necessary `index.html` page to the web browser. Once done, it waits for a socket connection from the web page, and initiate another socket to the server software.
+All it does then is passing messages from one socket to the other, both ways.
+
+All the rest of the `index.js` file has been copied from a simple skeleton found on Bing. Just notice the IP address and the port number of the server software, to which node.js has to connect, described around line 165.
+```
+var HOST = '127.0.0.1';
+var PORT = 8001;
+
+var client = new net.Socket();
+```
+
+<< to be continued >>
+
+## Implementation
 - Message format : 
 Two versions of the protocol are in use, depending on the subject topic : 
 ![protocol description](https://github.com/Aybert59/ardpilot/blob/master/ardpilot/images/Protocole.PNG)
@@ -17,14 +31,12 @@ Two versions of the protocol are in use, depending on the subject topic :
 3. In the V1 protocol, the second byte is sequence order counter. It helps managing messages in asynchronous mode. However due to the complexity of this this feature is being abandonned.
 4. all the other bytes express the parameters, in a format depending on the topic. For some topics needing high density binary data is used, for some other it's just text.
 
-
-## Implementation
 ### hardware setup
-If you use a standard Arduino shield like mine you don't really have to bother, of course. But it's expensive. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations (thank you Harsh Mangukiya - interesting details [here](https://create.arduino.cc/projecthub/harshmangukiya/how-to-program-esp8266-with-arduino-uno-efb05f) ) : 
+If you use a standard Arduino shield like mine you don't really have to bother, of course. But it's expensive. Here's below the schema for an ESP8266 I had the opportunity to test, that highlights some important considerations 
 
-![](https://hackster.imgix.net/uploads/attachments/351010/programing_esp8266_with_arduino_p2aPOpUDTC.png?auto=compress%2Cformat&w=680&h=510&fit=max)
 
-- the ESP8266 really needs its own voltage regulator. Reading the notice we discover that during some operations, it can pull up to 200 mA from the power source. This level can really pump up all that is needed for the arduino ... and make it reboot unexpectedly, if you plug it directly to the 3.3V pin from the arduino
+
+
 - you'll have to add a button to power the ESP8266 down - or just disconnect it from the serial interface - whenever you want to flash your code to the arduino
 
 ### Arduino code
